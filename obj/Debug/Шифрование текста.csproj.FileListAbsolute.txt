@@ -1,0 +1,12 @@
+C:\Users\Daniil\Desktop\Шифрование текста\bin\Debug\Шифрование текста.exe
+C:\Users\Daniil\Desktop\Шифрование текста\bin\Debug\Шифрование текста.pdb
+C:\Users\Daniil\Desktop\Шифрование текста\obj\Debug\Шифрование текста.csproj.AssemblyReference.cache
+C:\Users\Daniil\Desktop\Шифрование текста\obj\Debug\Шифрование текста.csproj.CoreCompileInputs.cache
+C:\Users\Daniil\Desktop\Шифрование текста\obj\Debug\Шифрование текста.exe
+C:\Users\Daniil\Desktop\Шифрование текста\obj\Debug\Шифрование текста.pdb
+C:\Users\Daniil\Desktop\Crypt\bin\Debug\Шифрование текста.exe
+C:\Users\Daniil\Desktop\Crypt\bin\Debug\Шифрование текста.pdb
+C:\Users\Daniil\Desktop\Crypt\obj\Debug\Шифрование текста.csproj.AssemblyReference.cache
+C:\Users\Daniil\Desktop\Crypt\obj\Debug\Шифрование текста.csproj.CoreCompileInputs.cache
+C:\Users\Daniil\Desktop\Crypt\obj\Debug\Шифрование текста.exe
+C:\Users\Daniil\Desktop\Crypt\obj\Debug\Шифрование текста.pdb
