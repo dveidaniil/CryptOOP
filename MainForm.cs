@@ -19,12 +19,18 @@ namespace TextEncryption
 
         string[] names = { "Шифр Цезаря", "Шифр Виженера", "AES-256" };
         Cipher[] algorithms = { new CaesarCipher(), new VigenereCipher(), new AesCipher() };
-        Panel editor = new Panel(), generator = new Panel(), menu = new Panel();
-        Button editorButton, generatorButton;
+        Panel editor = new Panel();
+        Panel generator = new Panel();
+        Panel menu = new Panel();
+        Button editorButton;
+        Button generatorButton;
         ComboBox algorithm = new ComboBox();
-        TextBox key = new TextBox(), input = new TextBox(), output = new TextBox();
+        TextBox key = new TextBox();
+        TextBox input = new TextBox();
+        TextBox output = new TextBox();
         CheckBox show = new CheckBox();
-        Label keyLabel, status;
+        Label keyLabel;
+        Label status;
         string sourcePath;
         NumericUpDown length = new NumericUpDown();
         CheckBox[] options = new CheckBox[4];
@@ -33,7 +39,8 @@ namespace TextEncryption
         // Пока идёт обработка, форма остаётся доступной для перерисовки.
         BackgroundWorker worker = new BackgroundWorker();
         Cipher cipher;
-        string message, password;
+        string message;
+        string password;
         bool encrypt;
 
         public MainForm()
@@ -214,7 +221,8 @@ namespace TextEncryption
         {
             message = null;
             password = null;
-            if (IsDisposed) return;
+            if (IsDisposed)
+                return;
             menu.Enabled = true;
             editor.Enabled = true;
 
@@ -240,7 +248,11 @@ namespace TextEncryption
 
         void Copy(string value)
         {
-            if (value.Length == 0) { status.Text = "Нет текста для копирования."; return; }
+            if (value.Length == 0)
+            {
+                status.Text = "Нет текста для копирования.";
+                return;
+            }
             try
             {
                 Clipboard.SetText(value);
@@ -266,18 +278,22 @@ namespace TextEncryption
 
         void OpenTextFile()
         {
-            using (OpenFileDialog dialog = new OpenFileDialog { Filter = "Текст UTF-8 (*.txt)|*.txt" })
+            using (OpenFileDialog dialog = new OpenFileDialog())
             {
-                if (dialog.ShowDialog(this) != DialogResult.OK) return;
+                dialog.Filter = "Текст UTF-8 (*.txt)|*.txt";
+                if (dialog.ShowDialog(this) != DialogResult.OK)
+                    return;
                 if (input.TextLength + output.TextLength > 0 &&
                     MessageBox.Show(this, "Заменить текущий текст и очистить результат?", Text,
                     MessageBoxButtons.YesNo) != DialogResult.Yes) return;
                 string text = File.ReadAllText(dialog.FileName, new UTF8Encoding(false, true));
-                if (text.Contains("\0")) throw new ArgumentException("Откройте текстовый файл UTF-8.");
+                if (text.Contains("\0"))
+                    throw new ArgumentException("Откройте текстовый файл UTF-8.");
                 input.Text = text;
                 output.Clear();
                 sourcePath = dialog.FileName;
-                if (text.TrimStart().StartsWith("TC1:")) algorithm.SelectedIndex = 2;
+                if (text.TrimStart().StartsWith("TC1:", StringComparison.Ordinal))
+                    algorithm.SelectedIndex = 2;
                 status.Text = "Открыт файл " + Path.GetFileName(sourcePath);
             }
         }
@@ -296,10 +312,17 @@ namespace TextEncryption
 
         void SaveTextFile()
         {
-            if (output.TextLength == 0) { status.Text = "Сначала получите результат."; return; }
-            using (SaveFileDialog dialog = new SaveFileDialog { Filter = "Текст UTF-8 (*.txt)|*.txt", FileName = "result.txt" })
+            if (output.TextLength == 0)
             {
-                if (dialog.ShowDialog(this) != DialogResult.OK) return;
+                status.Text = "Сначала получите результат.";
+                return;
+            }
+            using (SaveFileDialog dialog = new SaveFileDialog())
+            {
+                dialog.Filter = "Текст UTF-8 (*.txt)|*.txt";
+                dialog.FileName = "result.txt";
+                if (dialog.ShowDialog(this) != DialogResult.OK)
+                    return;
                 if (string.Equals(sourcePath, dialog.FileName, StringComparison.OrdinalIgnoreCase))
                     throw new ArgumentException("Выберите другое имя, чтобы сохранить оригинал.");
                 File.WriteAllText(dialog.FileName, output.Text, new UTF8Encoding(false));
@@ -319,7 +342,9 @@ namespace TextEncryption
             string[] labels = { "Прописные буквы (A–Z)", "Строчные буквы (a–z)", "Цифры (0–9)", "Спецсимволы (!@#…)" };
             for (int i = 0; i < 4; i++)
             {
-                options[i] = new CheckBox { Text = labels[i], Checked = true };
+                options[i] = new CheckBox();
+                options[i].Text = labels[i];
+                options[i].Checked = true;
                 options[i].SetBounds(28 + i % 2 * 350, 124 + i / 2 * 39, 320, 30);
                 page.Controls.Add(options[i]);
             }

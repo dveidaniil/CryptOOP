@@ -1,17 +1,17 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Daniil\\Desktop\\Crypt\\",
+  "WorkspaceRootPath": "C:\\Users\\Daniil\\Desktop\\CryptOOP\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A6D04C52-6776-4F01-98F4-46C4141328CE}|\u0428\u0438\u0444\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u0442\u0435\u043A\u0441\u0442\u0430.csproj|C:\\Users\\Daniil\\Desktop\\Crypt\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A6D04C52-6776-4F01-98F4-46C4141328CE}|\u0428\u0438\u0444\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u0442\u0435\u043A\u0441\u0442\u0430.csproj|C:\\Users\\Daniil\\Desktop\\CryptOOP\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A6D04C52-6776-4F01-98F4-46C4141328CE}|\u0428\u0438\u0444\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u0442\u0435\u043A\u0441\u0442\u0430.csproj|solutionrelative:mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A6D04C52-6776-4F01-98F4-46C4141328CE}|\u0428\u0438\u0444\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u0442\u0435\u043A\u0441\u0442\u0430.csproj|c:\\users\\daniil\\desktop\\crypt\\passwordgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A6D04C52-6776-4F01-98F4-46C4141328CE}|\u0428\u0438\u0444\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u0442\u0435\u043A\u0441\u0442\u0430.csproj|C:\\Users\\Daniil\\Desktop\\CryptOOP\\passwordgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A6D04C52-6776-4F01-98F4-46C4141328CE}|\u0428\u0438\u0444\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u0442\u0435\u043A\u0441\u0442\u0430.csproj|solutionrelative:passwordgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A6D04C52-6776-4F01-98F4-46C4141328CE}|\u0428\u0438\u0444\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u0442\u0435\u043A\u0441\u0442\u0430.csproj|c:\\users\\daniil\\desktop\\crypt\\ciphers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A6D04C52-6776-4F01-98F4-46C4141328CE}|\u0428\u0438\u0444\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u0442\u0435\u043A\u0441\u0442\u0430.csproj|C:\\Users\\Daniil\\Desktop\\CryptOOP\\ciphers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A6D04C52-6776-4F01-98F4-46C4141328CE}|\u0428\u0438\u0444\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u0442\u0435\u043A\u0441\u0442\u0430.csproj|solutionrelative:ciphers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -28,39 +28,37 @@
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "PasswordGenerator.cs",
-              "DocumentMoniker": "C:\\Users\\Daniil\\Desktop\\Crypt\\PasswordGenerator.cs",
+              "DocumentMoniker": "C:\\Users\\Daniil\\Desktop\\CryptOOP\\PasswordGenerator.cs",
               "RelativeDocumentMoniker": "PasswordGenerator.cs",
-              "ToolTip": "C:\\Users\\Daniil\\Desktop\\Crypt\\PasswordGenerator.cs",
+              "ToolTip": "C:\\Users\\Daniil\\Desktop\\CryptOOP\\PasswordGenerator.cs",
               "RelativeToolTip": "PasswordGenerator.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T05:20:43.84Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
               "Title": "Ciphers.cs",
-              "DocumentMoniker": "C:\\Users\\Daniil\\Desktop\\Crypt\\Ciphers.cs",
+              "DocumentMoniker": "C:\\Users\\Daniil\\Desktop\\CryptOOP\\Ciphers.cs",
               "RelativeDocumentMoniker": "Ciphers.cs",
-              "ToolTip": "C:\\Users\\Daniil\\Desktop\\Crypt\\Ciphers.cs",
+              "ToolTip": "C:\\Users\\Daniil\\Desktop\\CryptOOP\\Ciphers.cs",
               "RelativeToolTip": "Ciphers.cs",
               "ViewState": "AgIAAI0AAAAAAAAAAAAYwJ8AAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T05:20:04.393Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "MainForm.cs",
-              "DocumentMoniker": "C:\\Users\\Daniil\\Desktop\\Crypt\\MainForm.cs",
+              "DocumentMoniker": "C:\\Users\\Daniil\\Desktop\\CryptOOP\\MainForm.cs",
               "RelativeDocumentMoniker": "MainForm.cs",
-              "ToolTip": "C:\\Users\\Daniil\\Desktop\\Crypt\\MainForm.cs",
+              "ToolTip": "C:\\Users\\Daniil\\Desktop\\CryptOOP\\MainForm.cs",
               "RelativeToolTip": "MainForm.cs",
-              "ViewState": "AgIAAIkAAAAAAAAAAAArwKMAAAAhAAAAAAAAAA==",
+              "ViewState": "AgIAAJcAAAAAAAAAAADgv54AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-21T15:59:58.653Z",
               "EditorCaption": "",

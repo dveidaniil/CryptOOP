@@ -36,6 +36,8 @@ namespace TextEncryption
             for (int i = 0; i < text.Length; i++)
             {
                 char letter = char.ToLowerInvariant(text[i]);
+
+                // Определяем алфавит текущей буквы.
                 string alphabet = Ru;
                 if (Ru.IndexOf(letter) == -1)
                     alphabet = En;
@@ -43,20 +45,27 @@ namespace TextEncryption
                 int index = alphabet.IndexOf(letter);
                 if (index == -1)
                     continue;
+
+                // Не меняем символы, которых нет в русском и английском алфавитах.
                 if (text[i] != letter && text[i] != char.ToUpperInvariant(letter))
                     continue;
 
                 int n = alphabet.Length;
                 int shift = shifts[j] % n;
                 int newIndex = (index + direction * shift + n) % n;
-                result[i] = alphabet[newIndex];
-                if (char.IsUpper(text[i]))
-                    result[i] = char.ToUpperInvariant(result[i]);
 
+                char newLetter = alphabet[newIndex];
+                if (char.IsUpper(text[i]))
+                    newLetter = char.ToUpperInvariant(newLetter);
+
+                result[i] = newLetter;
+
+                // Пробелы и другие символы не расходуют буквы ключа.
                 j++;
                 if (j == shifts.Length)
                     j = 0;
             }
+
             return new string(result);
         }
     }
@@ -68,6 +77,7 @@ namespace TextEncryption
             int shift;
             if (!int.TryParse(key, out shift))
                 throw new ArgumentException("Введите целое число для сдвига.");
+
             return new int[] { shift };
         }
     }
@@ -78,22 +88,31 @@ namespace TextEncryption
         {
             if (string.IsNullOrWhiteSpace(key))
                 throw new ArgumentException("Введите ключевое слово.");
+
             int[] shifts = new int[key.Length];
+
             for (int i = 0; i < key.Length; i++)
             {
-                char c = char.ToLowerInvariant(key[i]);
-                shifts[i] = Ru.IndexOf(c);
-                if (shifts[i] == -1)
-                    shifts[i] = En.IndexOf(c);
-                if (shifts[i] < 0)
+                char letter = char.ToLowerInvariant(key[i]);
+                int shift = Ru.IndexOf(letter);
+
+                if (shift == -1)
+                    shift = En.IndexOf(letter);
+
+                if (shift == -1)
                     throw new ArgumentException("В ключе допустимы только русские и английские буквы.");
+
+                shifts[i] = shift;
             }
+
             return shifts;
         }
     }
 
     class AesCipher : Cipher
     {
+        const string Prefix = "TC1:";
+        const int Iterations = 600000;
 
         private byte[] Part(byte[] data, int start, int count)
         {
@@ -102,43 +121,65 @@ namespace TextEncryption
             return result;
         }
 
-        const string Prefix = "TC1:";
-        const int Iterations = 600000;
-
+        // Из пароля получаем 64 байта для двух ключей по 32 байта.
         private byte[] Keys(string password, byte[] salt)
         {
             if (string.IsNullOrWhiteSpace(password))
                 throw new ArgumentException("Введите пароль.");
+
             using (Rfc2898DeriveBytes kdf = new Rfc2898DeriveBytes(password, salt, Iterations, HashAlgorithmName.SHA256))
+            {
                 return kdf.GetBytes(64);
+            }
         }
 
         public override string Encrypt(string text, string key)
         {
             byte[] salt = new byte[16];
             using (RandomNumberGenerator random = RandomNumberGenerator.Create())
+            {
                 random.GetBytes(salt);
+            }
+
             byte[] keys = Keys(key, salt);
+            byte[] aesKey = Part(keys, 0, 32);
+            byte[] hmacKey = Part(keys, 32, 32);
+
+            byte[] original = Encoding.UTF8.GetBytes(text);
+            byte[] encrypted;
+            byte[] iv;
+
+            // Шифруем текст с помощью стандартного класса Aes.
             using (Aes aes = Aes.Create())
             {
-                aes.Key = Part(keys, 0, 32);
+                aes.Mode = CipherMode.CBC;
+                aes.Padding = PaddingMode.PKCS7;
+                aes.Key = aesKey;
                 aes.GenerateIV();
-                byte[] plain = Encoding.UTF8.GetBytes(text);
-                using (ICryptoTransform encryptor = aes.CreateEncryptor())
-                using (HMACSHA256 mac = new HMACSHA256(Part(keys, 32, 32)))
-                {
-                    byte[] encrypted = encryptor.TransformFinalBlock(plain, 0, plain.Length);
-                    int size = 32 + encrypted.Length;
-                    byte[] data = new byte[size + 32];
-                    Array.Copy(salt, 0, data, 0, 16);
-                    Array.Copy(aes.IV, 0, data, 16, 16);
-                    Array.Copy(encrypted, 0, data, 32, encrypted.Length);
+                iv = aes.IV;
 
-                    byte[] tag = mac.ComputeHash(data, 0, size);
-                    Array.Copy(tag, 0, data, size, 32);
-                    return Prefix + Convert.ToBase64String(data);
+                using (ICryptoTransform encryptor = aes.CreateEncryptor())
+                {
+                    encrypted = encryptor.TransformFinalBlock(original, 0, original.Length);
                 }
             }
+
+            // Формат записи: соль, IV, шифротекст, HMAC.
+            int size = 32 + encrypted.Length;
+            byte[] data = new byte[size + 32];
+
+            Array.Copy(salt, 0, data, 0, 16);
+            Array.Copy(iv, 0, data, 16, 16);
+            Array.Copy(encrypted, 0, data, 32, encrypted.Length);
+
+            // HMAC нужен, чтобы проверить пароль и целостность записи.
+            using (HMACSHA256 mac = new HMACSHA256(hmacKey))
+            {
+                byte[] tag = mac.ComputeHash(data, 0, size);
+                Array.Copy(tag, 0, data, size, 32);
+            }
+
+            return Prefix + Convert.ToBase64String(data);
         }
 
         public override string Decrypt(string text, string key)
@@ -146,29 +187,48 @@ namespace TextEncryption
             text = text.Trim();
             if (!text.StartsWith(Prefix, StringComparison.Ordinal))
                 throw new FormatException("Ожидается текст AES-256 с пометкой TC1:.");
+
             byte[] all = Convert.FromBase64String(text.Substring(Prefix.Length));
             if (all.Length < 80 || all.Length % 16 != 0)
                 throw new FormatException("Неверная длина данных AES-256.");
 
-            byte[] keys = Keys(key, Part(all, 0, 16));
             int size = all.Length - 32;
-            using (HMACSHA256 mac = new HMACSHA256(Part(keys, 32, 32)))
+            byte[] salt = Part(all, 0, 16);
+            byte[] iv = Part(all, 16, 16);
+            byte[] encrypted = Part(all, 32, size - 32);
+            byte[] savedTag = Part(all, size, 32);
+
+            byte[] keys = Keys(key, salt);
+            byte[] aesKey = Part(keys, 0, 32);
+            byte[] hmacKey = Part(keys, 32, 32);
+
+            using (HMACSHA256 mac = new HMACSHA256(hmacKey))
             {
                 byte[] tag = mac.ComputeHash(all, 0, size);
                 int diff = 0;
+
+                // Сравниваем все байты, не прерывая цикл при первом отличии.
                 for (int i = 0; i < tag.Length; i++)
                 {
-                    diff = diff | (tag[i] ^ all[size + i]);
+                    diff = diff | (tag[i] ^ savedTag[i]);
                 }
+
                 if (diff != 0)
                     throw new ArgumentException("Неверный пароль или данные изменены.");
             }
+
             using (Aes aes = Aes.Create())
             {
-                aes.Key = Part(keys, 0, 32);
-                aes.IV = Part(all, 16, 16);
+                aes.Mode = CipherMode.CBC;
+                aes.Padding = PaddingMode.PKCS7;
+                aes.Key = aesKey;
+                aes.IV = iv;
+
                 using (ICryptoTransform decryptor = aes.CreateDecryptor())
-                    return Encoding.UTF8.GetString(decryptor.TransformFinalBlock(all, 32, size - 32));
+                {
+                    byte[] original = decryptor.TransformFinalBlock(encrypted, 0, encrypted.Length);
+                    return Encoding.UTF8.GetString(original);
+                }
             }
         }
     }
